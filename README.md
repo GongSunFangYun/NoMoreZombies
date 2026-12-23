@@ -52,32 +52,32 @@ A **client-side** Fabric mod for **Minecraft 1.21.4** that assists you in the **
 - Data caches to a local file, so a quick rejoin restores it.
 
 ### Game Timer HUD
-- Total game time and current-round time. Both freeze at the value shown when the game ends (win or wipe).
+- Total game time and current-round time, both shown as whole seconds (`H:MM:SS`). Both freeze at the value shown when the game ends (win or wipe).
 
 ### Round Records (RKPM)
-- Per-round time and kill totals, summarized in chat at the end of each round, with **RKPM** (round kills per minute = net kills x 60 / round seconds). Click the message to copy it.
+- Per-round time and kill totals, shown in whole seconds and summarized in chat at the end of each round, with **RKPM** (round kills per minute = net kills x 60 / round seconds). Click the message to copy it.
 
 ### Player Stats Query
 - With a Hypixel API key configured, query any player's Zombies stats by name or UUID, or auto-query your current teammates each round.
 - **In-game query** is a flat overview:
-    - Below the account info sit eight **four-map totals**: `Total Rounds`, `Total Wins`, `Total Kills`, `Total Revives`, `Total Knockdowns`, `Total Deaths`, `Total Windows`, `Total Doors`. Each is the four maps' Normal + Hard + RIP results added together.
+    - Below the account info sit eight **four-map totals**: `Total Survives`, `Wins`, `Kills`, `Revives`, `Knockdowns`, `Deaths`, `Window Repairs`, `Door Opens`. Each is the four maps' Normal + Hard + RIP results added together.
     - The last two rows are derived: **`Fastest Clear`** (the map and difficulty with the shortest time) and **`Best Map`**, which shows only a **map-difficulty** pair. Behind it, three figures are weighted: **most wins (primary)**, **most zombie kills (secondary)**, **shortest average clear time (least)**, at 3 : 2 : 1. Each figure is first **added up across that map's difficulties**, then compared. Alien Arcadium has only Normal, so the sum is just itself. The average time divides by **however many difficulties actually produced a time** — one difficulty cleared means a divisor of 1, not 3.
     - Both rows have a **double gate**: your best round on that map must reach its clear round, **and** you must have won at least once on that exact map and difficulty. Clear rounds: Dead End 30, Bad Blood 30, Prison 30, Alien Arcadium 105. Reaching round 30 and wiping there does not count as a clear. If neither gate passes, both rows read `-`.
     - **Every row is always drawn; a missing figure is a `-`.** If no map reports a statistic at all, that whole row (all four map slots and the `Total` slot) reads `-`. If only one map is missing it, that map counts as `0` and still goes into the sum. Rows never disappear because of missing data, so every row's position is fixed.
 - **Colour coding**: titles gold, field labels grey, **all data white**. Difficulty words are tinted — Total orange, Normal green, Hard red, RIP dark red. In free query's cumulative and map-detail rows, the **four map names and `Total` are orange as well**.
 - **The in-game roster** has no ◀ / ▶ and no auto-rotate. Click a teammate in the list to switch; nothing re-selects itself while you read. The selected row's highlight covers both lines of the entry.
-- **Free query** (type a name yourself) uses a **collapsible tree**. At the top, the account overview is laid out flat (name / level / karma / exp / three dates). Below sit `[+] Overall Stats`, `[+] Fastest Times`, `[+] Enemy Kills` — **in that order, and the parents carry no totals**. Click one to expand it. Inside `Overall Stats`, the first child is **`[-] Cumulative`**: eight rows identical to the in-game panel's eight cumulative items. Below it are **four map nodes** — every map gets one, even a map you have never played — and each map lists a fixed nine rows: `Best Round` first, then `Rounds Survived`, `Wins`, `Zombie Kills`, `Players Revived`, `Knockdowns`, `Deaths`, `Windows Repaired`, `Doors Opened`. A statistic the map does not report is drawn as `-` on its own row rather than removed — positions stay fixed.
-- **The eight `Cumulative` rows are merged rows.** The name is centred on the left, the figures sit on the right against the panel edge. **Four figures or fewer stay on one line; more than four wrap onto two**, both lines starting at the same left edge. Only these eight rows can wrap — the four maps' detail rows are unchanged (fixed four tiers, short numbers, no wrapping possible). Long numbers never push the layout out of shape. **The four map names and `Total` are orange**, figures white. Inside a map row, difficulty names keep their own tints: Normal green, Hard red, RIP dark red, Total orange, with `Total` last. The branch lines down the left are **drawn as continuous lines**, not `├─`-style characters, so they never break between rows. Hovering or selecting a merged row highlights **the whole block, both lines together**. Fold state is remembered per queried name.
+- **Free query** (type a name yourself) uses a **collapsible tree**. At the top, the account overview is laid out flat (name / level / karma / exp / three dates). Below sit `[+] Overall Stats`, `[+] Fastest Times`, `[+] Enemy Kills` — **in that order, and the parents carry no totals**. Click one to expand it. Inside `Overall Stats`, the first child is **`[-] Cumulative`**: eight rows identical to the in-game panel's eight cumulative items. Below it are **four map nodes** — every map gets one, even a map you have never played — and each map lists a fixed nine rows: `Best Round` first, then `Rounds Survived`, `Wins`, `Zombie Kills`, `Players Revived`, `Knockdowns`, `Deaths`, `Windows Repaired`, `Doors Opened`. A statistic the map does not report is drawn as `-` on its own row rather than removed — positions stay fixed so you can remember which row is where.
+- **The eight `Cumulative` rows are merged rows.** The name is centred on the left, the figures sit on the right against the panel edge. **Four figures or fewer stay on one line; more than four wrap onto two**, both lines starting at the same left edge. Only these eight rows can wrap — the four maps' detail rows are unchanged (fixed four tiers, short numbers, no wrapping possible). Long numbers never push the layout out of shape. **The four map names and `Total` are orange**, figures white. Inside a map row, difficulty names keep their own tints: Normal green, Hard red, RIP dark red, Total orange, with `Total` last. The branch lines down the left are **drawn as continuous 2-pixel lines**, not `├─`-style characters, so they never break between rows. Hovering or selecting a merged row highlights **the whole block, both lines together**. Fold state is remembered per queried name.
 - **`Fastest Times` lists exactly ten entries per round.** The format is **`map-difficulty`** (e.g. `Dead End-RIP`), **the whole label in that difficulty's colour** — `Dead End-Normal` fully green, `…-Hard` fully red, `…-RIP` dark red — with the time white. The order is fixed: Dead End Normal/Hard/RIP → Bad Blood Normal/Hard/RIP → Alien Arcadium Normal → Prison Normal/Hard/RIP. Alien Arcadium has no Hard or RIP records, so it only ever shows Normal.
 - **On the Chinese client the Prison map is called 监狱风云** (English still says `Prison`), consistently in the query screen and the wave-sound settings.
 
 ### Roll Stats HUD
 - Counts **your own** Lucky Chest rolls and shows them as a table: `Total Rolls`, then one row per reward with a small item icon, how many times you got it, and **at which roll** (so `4,6` means the 4th and 6th chest you opened this game).
 - **On by default**: a fresh install (or a deleted `config/nomorezombies.json`) shows this one HUD in game. Before your first chest it reads `Total Rolls 0` over an empty table.
-- Eleven rewards are tracked (the Zombies weapons and the two skills). A reward outside that list — gold, for example — is not counted. A reward whose name differs from the table is skipped rather than guessed at.
+- Eleven rewards are tracked (the Zombies weapons and the two skills). Rewards outside that list are not counted; a reward without a mapped icon is not counted either.
 - A chest announces the roll and then confirms the claim. Both lines belong to the same roll, so opening one chest raises the total by one, not two.
 - The count is per game: starting a new game resets it. An accidental exit is not a reset — rejoining the same game restores the counts from a temporary cache file.
-- **If the count stays at zero while you open chests, that is worth reporting.** Send us the exact chest message you saw so the wording can be re-matched.
+- If the count stays at zero while you open chests, report the exact chest message you saw so the wording can be re-matched.
 
 ### Chat Filter & Sidebar
 - Hide noisy chat lines: gold pickups, window repairs, hit confirmations, lucky chests, opened areas, player joins/leaves.
@@ -95,7 +95,7 @@ A **client-side** Fabric mod for **Minecraft 1.21.4** that assists you in the **
 - **Bosses get their own palette**: purple above 75 % health, then yellow, orange, red as it drops. The bar is also lifted higher, clearing the boss's own name tag. Ordinary mobs use the green / yellow / red ladder.
 
 ### AA Auto Command
-- On Alien Arcadium: a round-command HUD (giant spawn / Old One spawn / difficulty / recommended points) plus an automatic chat broadcast at the start of each round.
+- On Alien Arcadium: a round-command HUD (giant spawn / Old One spawn / difficulty / recommended points, with the recommended-points line wrapped) plus an automatic chat broadcast at the start of each round.
 
 ### Lightning Rod Cooldown HUD
 - On Alien Arcadium: a 4-slot HUD tracking each lightning rod's 20-second cooldown, colored by remaining time.
@@ -111,13 +111,14 @@ A **client-side** Fabric mod for **Minecraft 1.21.4** that assists you in the **
 - **Hide nearby players**: players within 1.4 blocks are not rendered.
 - **Hide the vanilla boss bar.** The vanilla scoreboard is hidden through the draggable scoreboard's own element toggle.
 - **Right-click fires only**: blocks non-firing right-click interactions.
-- **Remove all particles** and **no fire overlay**.
+- **Remove all particles**: suppresses every particle in the client world, Zombies-only, off by default.
+- **No fire overlay**.
 - **CPS counter**: left/right clicks per second.
-- **Damage numbers**: red digits pop off a mob losing health, green digits on healing. Digits only — an instakill is also just a number. Normal hides behind walls; Through walls shows them behind obstacles, up to the through-wall render distance.
+- **Damage numbers**: red digits pop off a mob losing health, green digits on healing or revives. Digits only — an instakill is also just a number. Normal hides behind walls; Through walls shows them behind obstacles, up to the through-wall render distance. Works only in Zombies; "Remove all particles" does not affect it.
 
 ### HUD Editor
 - Drag, scale, and toggle each HUD element individually from the config screen.
-- **A layout is resolution-independent, and a position is exactly where you drop it.** Drag a HUD to 1 pixel from an edge and it stays those 1 pixel away; drag it all the way onto an edge and it lands flush and stays flush after a window resize, a GUI-scale change, or on a different machine. A centred element stays centred, and nothing can end up off-screen. Use the "Place" button for exact centring.
+- **A layout is resolution-independent, and a position is exactly where you drop it.** Drag a HUD to 1 pixel from an edge and it stays those 1 pixel away; drag it all the way onto an edge and it lands flush and stays flush after a window resize, a GUI-scale change, or on a different machine. A centred element stays centred, and nothing can end up off-screen. Use the "Place" button or right-click the entry for exact centring.
 - **An element can be dragged down into the lower half of the component list.** It follows the pointer the whole way instead of stopping at the bottom of the preview area — which matters because the list is taller than the preview. Dropping it there: past the removal threshold it leaves the canvas; short of that the element goes flush left and keeps the height you dropped it at.
 - **Every edge of the drag area is a real wall, and the walls do not move under the cursor.** An element cannot be dragged off the left of the screen — pushing it left stops it flush against the component list's left edge, with nothing hidden. The bottom of the preview area stops an element along its **whole** width; the only place an element may go lower is inside the component list column, which is taller. Dragging up and down across the top of the list does not step by a pixel, and dragging along the bottom-right corner does not flick the element up or down into the canvas. An element wider than the list column cannot go below the preview's bottom edge — there is no list column to be in — but it can still be dragged into the list to be removed.
 - The list holds **eleven elements — ten utility HUDs plus the draggable scoreboard** (off by default, same as the other HUD elements). The editor's scoreboard box always shows a representative sample so you can position it from anywhere. The Roll Stats HUD is the exception: it ships placed and visible.
@@ -128,11 +129,11 @@ A **client-side** Fabric mod for **Minecraft 1.21.4** that assists you in the **
 
 ## Installation
 
-1. Install **Fabric Loader** and create a **Minecraft 1.21.4** instance. (Exact loader version: check `gradle.properties`.)
-2. Put the mod jar from the latest release into your `mods/` folder. (Current filename: check `build.gradle`.)
+1. Install **Fabric Loader `>=0.16.14`** and create a **Minecraft 1.21.4** instance.
+2. Put the mod jar from the latest release into your `mods/` folder.
 3. Dependencies (install alongside):
     - **Fabric API**
-    - **MaLiLib** (external dependency, install it separately)
+    - **MaLiLib `0.23.5`** (external dependency, install it separately)
     - **ModMenu** (optional; lets you open the config from the mod list)
 
 ## Configuration
